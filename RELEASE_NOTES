@@ -4,6 +4,41 @@ Release Notes for iocStats
 
 # Releases
 
+## Unreleased
+
+## iocStats-R4-0-1:
+
+### Bugfixes
+
+* Changes by Jakub Wlodek:
+  - Environment variables from EPICS base that were too long would cause the
+    generated database files to fail to load. These are now truncated
+* Changes by Pedro Nariyoshi
+  - Fix included screens/opis/whatnot to match updated record names
+
+### Other changes
+
+* Chagnes by Simon Rose:
+  - Standardise expansion of .db(.d) files
+
+## iocStats-R4-0-0:
+
+**DEPRECATION NOTE** Due to fetching variables directly from CONFIG_ENV from EPICS base, some
+PV names have changes. For example, we are changing `$(IOCNAME):CA_CONN_TIME` to
+`$(IOCNAME):CA_CONN_TMO` in order to match the name of the environment variable that
+is the origin of the PV; see `siteEnvVarAliases.template` for the full list.
+
+These PVs are to be considered deprecated and will be removed entirely in a future
+release.
+
+* Changes by Simon Rose:
+  - Fetch CONFIG_ENV/CONFIG_SITE_ENV variables from EPICS base for record population in
+    `iocAdminSoft*` .db files
+  - Add ENV vars from PVA-related variables
+
+* Various fixes and improvements by Ralph Lange, Freddie Akeroyd,
+  Ronald Pandolfi, Andrew Johnson
+
 ## iocStats-R3-2-0:
 
 **NOTE** Please note that as of 3-2-0, there is a pre-commit (https://pre-commit.com/) workflow that
