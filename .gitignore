@@ -26,6 +26,7 @@ auto_positions.sav*
 
 # IDE configuration
 /QtC-*
+/.qtc_*
 .deps
 runIOC.bat
 runIOC.sh
