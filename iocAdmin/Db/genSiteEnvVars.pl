@@ -24,11 +24,16 @@ my %varcount;
 my @unique_vars = grep { not $varcount{$_}++ } @epics_vars;
 
 foreach (@unique_vars) {
+    if (length($_) > 20) {
+        print STDERR "Warning: Variable $_ is potentially too long for a ";
+        print STDERR "PV name given a typical prefix. Skipping.\n";
+        next
+    }
     my $desc = "EPICS_$_";
     if (length($desc) > 40) {
         $desc = substr($desc, 0, 40);
+        print STDERR "Warning: Truncated description for $_ to fit 40 characters: $desc\n";
     }
-    print STDERR "Warning: Truncated description for $_ to fit 40 characters: $desc\n" if $desc ne "EPICS_$_";
     print "{ $_, EPICS_$_, $desc, epics }\n";
 }
 print("}\n");
